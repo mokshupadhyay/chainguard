@@ -34,4 +34,5 @@ export const reactiveAbi = parseAbi([
   'function restrictSpenders(address guard) view returns (bool)',
   'function spenderAllowed(address guard, address spender) view returns (bool)',
   'event RevokeRequested(address indexed guard, address indexed token, address indexed spender, uint256 value, string reason)',
+  'event ApprovalIgnored(address indexed guard, address indexed token, address indexed spender, uint256 value)',
 ])

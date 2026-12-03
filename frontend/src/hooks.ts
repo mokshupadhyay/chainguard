@@ -19,7 +19,9 @@ export function useTx(label: string, guard?: string, onDone?: () => void) {
   return { send: writeContract, hash, status, error: error?.message.split('\n')[0], reset } as const
 }
 
-export interface ChainEvt { kind: 'approved' | 'revoked' | 'reactive'; txHash: `0x${string}`; block: bigint; ts: number; spender: `0x${string}`; value: bigint; chain: 'base' | 'lasna' }
+export interface ChainEvt { kind: 'approved' | 'revoked' | 'reactive' | 'ignored'; txHash: `0x${string}`; block: bigint; ts: number; spender: `0x${string}`; value: bigint; chain: 'base' | 'lasna'; reason?: string }
+
+const blockTs = new Map<string, number>() // block timestamps never change, so fetch each once
 
 /** Reads Guard events (Base Sepolia) and reactive decisions (Lasna) straight from chain RPCs. */
 export function useLoopEvents(guard?: `0x${string}`, reactive?: `0x${string}`) {
@@ -28,10 +30,14 @@ export function useLoopEvents(guard?: `0x${string}`, reactive?: `0x${string}`) {
   return useQuery({
     queryKey: ['loop', guard, reactive],
     enabled: !!guard && !!base,
-    refetchInterval: 4000,
+    refetchInterval: 2000,
     queryFn: async (): Promise<ChainEvt[]> => {
       const out: ChainEvt[] = []
-      const ts = async (c: typeof base, b: bigint) => Number((await c!.getBlock({ blockNumber: b })).timestamp)
+      const ts = async (c: typeof base, b: bigint) => {
+        const k = `${c!.chain.id}:${b}`
+        if (!blockTs.has(k)) blockTs.set(k, Number((await c!.getBlock({ blockNumber: b })).timestamp))
+        return blockTs.get(k)!
+      }
       const head = await base!.getBlockNumber()
       const fromBlock = head > 8000n ? head - 8000n : 0n
       const [ap, rv] = await Promise.all([
@@ -43,8 +49,14 @@ export function useLoopEvents(guard?: `0x${string}`, reactive?: `0x${string}`) {
       if (rx && reactive) {
         try {
           const rh = await rx.getBlockNumber()
-          const logs = await rx.getContractEvents({ address: reactive, abi: reactiveAbi, eventName: 'RevokeRequested', args: { guard }, fromBlock: rh > 8000n ? rh - 8000n : 0n })
-          for (const l of logs.slice(-6)) out.push({ kind: 'reactive', chain: 'lasna', txHash: l.transactionHash, block: l.blockNumber, ts: await ts(rx, l.blockNumber), spender: l.args.spender!, value: l.args.value! })
+          const from = rh > 8000n ? rh - 8000n : 0n
+          const [logs, kept] = await Promise.all([
+            rx.getContractEvents({ address: reactive, abi: reactiveAbi, eventName: 'RevokeRequested', args: { guard }, fromBlock: from }),
+            rx.getContractEvents({ address: reactive, abi: reactiveAbi, eventName: 'ApprovalIgnored', args: { guard }, fromBlock: from }),
+          ])
+          for (const l of logs.slice(-6)) out.push({ kind: 'reactive', chain: 'lasna', txHash: l.transactionHash, block: l.blockNumber, ts: await ts(rx, l.blockNumber), spender: l.args.spender!, value: l.args.value!, reason: l.args.reason })
+          // a zero-value ApprovalIgnored is just the reactive contract seeing its own revoke; only non-zero ones are policy decisions
+          for (const l of kept.filter((x) => x.args.value !== 0n).slice(-6)) out.push({ kind: 'ignored', chain: 'lasna', txHash: l.transactionHash, block: l.blockNumber, ts: await ts(rx, l.blockNumber), spender: l.args.spender!, value: l.args.value! })
         } catch { /* Lasna RPC unavailable: Base-side data still shown */ }
       }
       return out.sort((a, b) => b.ts - a.ts)
