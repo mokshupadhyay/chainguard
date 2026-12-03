@@ -11,8 +11,8 @@ A reactive on-chain watchdog for token approvals. Your **Guard** (a vault you ow
 |---|---|
 | Contracts + Foundry tests (51) | ✅ passing locally |
 | Backend API (10 tests) / Frontend build | ✅ passing locally |
-| Testnet deployment & live loop | ⏳ **not yet done** |
-| Contract addresses / tx hashes | _none yet — will be added only from real deployments_ |
+| Testnet deployment & live loop | ✅ deployed and run on 3 Dec 2026 (addresses and hashes below) |
+| Contract addresses / tx hashes | ✅ recorded below, all from the real deployment |
 | Public URL | _pending_ |
 
 ## Architecture
@@ -35,6 +35,40 @@ Tests/checks: `forge test` (if `forge test` says "'test' is not a Forge command"
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) · [docs/DEMO.md](docs/DEMO.md)
 
 ## Contract addresses & explorers
-_To be filled from real deployments._ Explorers: [Basescan Sepolia](https://sepolia.basescan.org) · [Reactscan Lasna](https://lasna.reactscan.net)
+Deployed 3 Dec 2026. Explorers: [Basescan Sepolia](https://sepolia.basescan.org) · [Reactscan Lasna](https://lasna.reactscan.net)
+
+| Contract | Chain | Address |
+|---|---|---|
+| `ChainGuardReactive` | Reactive Lasna (5318007) | [`0x4afc2f4df017cE3E61692cd9c436AA05808b3782`](https://lasna.reactscan.net/address/0x4afc2f4df017ce3e61692cd9c436aa05808b3782) |
+| `GuardFactory` | Base Sepolia (84532) | [`0x098FA66C4A93C2215B3216175470fe2e94E1C99e`](https://sepolia.basescan.org/address/0x098FA66C4A93C2215B3216175470fe2e94E1C99e) |
+| `MockERC20` (demo token) | Base Sepolia (84532) | [`0x4afc2f4df017cE3E61692cd9c436AA05808b3782`](https://sepolia.basescan.org/address/0x4afc2f4df017cE3E61692cd9c436AA05808b3782) |
+| Demo Guard (`GuardModule`) | Base Sepolia (84532) | [`0x0B3b4334BDaa822bDD7810B4fa09D884ABe79b16`](https://sepolia.basescan.org/address/0x0B3b4334BDaa822bDD7810B4fa09D884ABe79b16) |
+
+The reactive contract and the demo token have the same address. They are different contracts on different chains: the deployer happened to be at the same nonce on both.
+
+## Full loop on-chain (origin event → `react()` → callback)
+
+**Loop 1, unlimited approval revoked.** Block timestamps put the whole loop inside about one second.
+
+| Step | Chain | Transaction | Block time (UTC seconds) |
+|---|---|---|---|
+| Guard approves an UNLIMITED allowance (origin event `Approval`) | Base Sepolia | [`0xd01b2921…1304fd`](https://sepolia.basescan.org/tx/0xd01b2921caa9fb5fadbc99538080948e3e0228adf3f0226952fc2471fc1304fd) | 1796274166 |
+| `react()` decides and emits `RevokeRequested` | Reactive Lasna | [`0x74ce07cb…589666`](https://lasna.reactscan.net/tx/0x74ce07cb27efc19671a92e2fc60f98b95ba9668cbbac997c5a0022629e589666) | 1796274165 |
+| Callback: the Guard revokes (`Revoked`, allowance back to 0) | Base Sepolia | [`0xf0fbcc11…24f45f`](https://sepolia.basescan.org/tx/0xf0fbcc110058c731d7fd0bd241fcc251b0363727835d116a5674d6c58c24f45f) | 1796274167 |
+| `react()` sees the resulting `Approval(…, 0)` and ignores it (`ApprovalIgnored`, so no loop) | Reactive Lasna | [`0x0f079d49…4326f2`](https://lasna.reactscan.net/tx/0x0f079d49e5682657b57fefac0b3ea3a8330f1298d31c29b4180e23a7a04326f2) | 1796274166 |
+
+The two chains' clocks are not synchronised, which is why the Lasna timestamp is one second before the origin transaction.
+
+**Loop 2, Guard registration handshake.**
+
+| Step | Chain | Transaction | Block time (UTC seconds) |
+|---|---|---|---|
+| `createGuard` (origin event `GuardCreated`) | Base Sepolia | [`0x6318d3af…c69ee5`](https://sepolia.basescan.org/tx/0x6318d3af51c05b9937b4604b7253c73267b3245e51eb697e331c8d2510c69ee5) | 1796273921 |
+| `react()` registers the Guard and subscribes to it (`GuardRegistered`) | Reactive Lasna | [`0x7b87b0a4…dee8b2`](https://lasna.reactscan.net/tx/0x7b87b0a4efc8e4a2ed02fb71552b29e318de2789391b0f0cb76886686edee8b2) | 1796273921 |
+| Callback: `confirmRegistered` reaches the Guard (`ProtectionConfirmed`) | Base Sepolia | [`0xaf2003fa…5c66bf`](https://sepolia.basescan.org/tx/0xaf2003facdf1c149729e73e681099df14ea6226c9f8a3b6d48a36db7645c66bf) | 1796273922 |
+
+Deployment transactions: token [`0x08cd7b13…85e71a`](https://sepolia.basescan.org/tx/0x08cd7b135cfed38db72f9bfa88aa181453cfc18accfcbeda9731acfeed85e71a) · reactive [`0x80d160bb…e75b59`](https://lasna.reactscan.net/tx/0x80d160bb375e48e457aff661b21e625f6e065da6b3a5e5ebe6fe1e30bce75b59) · factory [`0x0e16c1cc…3e8b79`](https://sepolia.basescan.org/tx/0x0e16c1cc1ec5327a95b8b5f6350a1cc1b16ea2a623f8b284bcb54b2e403e8b79) · `setFactory` [`0xc3eae9a2…be5513`](https://lasna.reactscan.net/tx/0xc3eae9a2832fff0358b777e3ebd108ffd004ba225ee1448af1b53f27c4be5513).
+
+Reproduce: `./scripts/verify-deployment.sh` (read-only), then `./scripts/live-loop.sh`.
 
 License: MIT for this repository's own code. `reactive-lib-omni` (Reactive Network) is a separate dependency with no published license; it is not redistributed here.

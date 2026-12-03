@@ -6,13 +6,18 @@ cd "$(dirname "$0")/.."; set -a; . ./.env; set +a
 SPENDER=${1:-0x000000000000000000000000000000000000dEaD}
 MAX=115792089237316195423570985008687907853269984665640564039457584007913129639935
 SIGN=(--account "$DEPLOYER_ACCOUNT" --rpc-url "$BASE_SEPOLIA_RPC"); [ -n "${KEYSTORE_PASSWORD_FILE:-}" ] && SIGN+=(--password-file "$KEYSTORE_PASSWORD_FILE")
-tx(){ cast send "$@" "${SIGN[@]}" --json | jq -r '"    tx=\(.transactionHash) status=\(.status) block=\(.blockNumber)"'; }
+# cast --json reports a failure (wrong keystore password, revert) as JSON on stdout, so check for a hash and show the error.
+tx(){ local out; out=$(cast send "$@" "${SIGN[@]}" --json) || true
+  if [ -z "$(printf '%s' "$out" | jq -r '.transactionHash // empty' 2>/dev/null)" ]; then
+    echo "    ✗ transaction not sent: $(printf '%s' "$out" | jq -r '.errors[0].message // .' 2>/dev/null || printf '%s' "$out")"; exit 1; fi
+  printf '%s' "$out" | jq -r '"    tx=\(.transactionHash) status=\(.status) block=\(.blockNumber)"'; }
 lc(){ echo "$1" | tr 'A-F' 'a-f'; }
 
-echo "1) createGuard (+0.002 ETH callback gas)"; tx "$GUARD_FACTORY" 'createGuard()' --value 0.002ether
+# REUSE_GUARD=1 skips steps 1-2 and uses the newest Guard this deployer already has (after an interrupted run).
+if [ "${REUSE_GUARD:-}" != 1 ]; then echo "1) createGuard (+0.002 ETH callback gas)"; tx "$GUARD_FACTORY" 'createGuard()' --value 0.002ether; fi
 GUARD=$(cast call "$GUARD_FACTORY" 'guardsOf(address)(address[])' "$DEPLOYER_ADDRESS" --rpc-url "$BASE_SEPOLIA_RPC" | tr -d '[]' | tr ',' '\n' | tail -1 | tr -d ' ')
 echo "   guard=$GUARD"
-echo "2) mint 1000 demo tokens into the Guard"; tx "$MOCK_ERC20" 'mint(address,uint256)' "$GUARD" 1000ether
+if [ "${REUSE_GUARD:-}" != 1 ]; then echo "2) mint 1000 demo tokens into the Guard"; tx "$MOCK_ERC20" 'mint(address,uint256)' "$GUARD" 1000ether; fi
 echo "3) wait for the Guard to be REGISTERED on Lasna (react() handled the factory's GuardCreated and subscribed to it)"
 for i in $(seq 1 60); do
   R=$(cast call "$CHAINGUARD_REACTIVE" 'registered(address)(bool)' "$GUARD" --rpc-url "$LASNA_RPC" || true)

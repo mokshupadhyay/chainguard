@@ -1,6 +1,6 @@
 # Deployment
 
-> **Status: nothing deployed, no transactions sent.** Findings below were verified on 2026-11-09 by reading
+> **Status: deployed and run live on 2026-12-03** (addresses and loop hashes in the README). Measured on that run: reactive deploy 1,887,803 gas (0.189 lREACT); Guard registration `react()` about 0.023 lREACT; registration and revoke loops each completed within about one second by block timestamps. The findings below were verified before deployment, on 2026-11-09, by reading
 > https://dev.reactive.network/ (callback-contracts, reactive-contracts, economy, reactive-mainnet, origins-and-destinations),
 > the pinned `reactive-lib-omni` v0.1.0 source, read-only RPC calls, and Foundry fork *simulations* (no broadcast).
 > Re-verify fees and free tiers before relying on them.
