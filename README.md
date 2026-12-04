@@ -34,6 +34,13 @@ Tests/checks: `forge test` (if `forge test` says "'test' is not a Forge command"
 ## Deploy / demo
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) · [docs/DEMO.md](docs/DEMO.md)
 
+**Demo video (2:28):** https://youtu.be/_3EXbQRuswI
+
+The video is a live recording on the two testnets. Its loop is a separate run from the ones listed below:
+[approval on Base Sepolia](https://sepolia.basescan.org/tx/0x87468366f0e5dba4c3118f9119c1832f23271eb823f81b1dab8da2f5f09d65dd) →
+[`react()` on Reactive Lasna](https://lasna.reactscan.net/tx/0x473174a7985505950e34e2681e7e34f47d2e424d32592ecb1aafbf429730607b) →
+[revoke callback on Base Sepolia](https://sepolia.basescan.org/tx/0x137653ab7457f5b763e70580ba34553ec9ed5cea0e6740f5d1be24333cb9e45b).
+
 ## Contract addresses & explorers
 Deployed 3 Dec 2026. Explorers: [Basescan Sepolia](https://sepolia.basescan.org) · [Reactscan Lasna](https://lasna.reactscan.net)
 
