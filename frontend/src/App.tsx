@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { formatUnits, isAddress, maxUint256, parseUnits, zeroAddress } from 'viem'
 import { useAccount, useConnect, useDisconnect, useReadContract, useReadContracts, useSwitchChain } from 'wagmi'
 import { erc20Abi, factoryAbi, guardAbi, reactiveAbi } from './abi'
-import { fetchTxs } from './api'
+import { fetchRecent, fetchTxs, type ApiEvent } from './api'
 import { baseAddr, baseSepolia, baseTx, cfg, configured, lasna, lasnaAddr, lasnaTx, short } from './config'
 import { useLoopEvents, useTx, type ChainEvt } from './hooks'
 
@@ -85,6 +85,40 @@ function HowItWorks() {
   )
 }
 
+const RECENT: Record<string, (e: ApiEvent) => string> = {
+  guard_created: () => 'Guard created',
+  guard_registered: () => 'react() registered the Guard',
+  approved: (e) => `Guard approved ${fmt(BigInt(e.value ?? 0))}`,
+  revoke_requested: (e) => `react() decided: REVOKE${e.data?.reason ? ` (${REASONS[e.data.reason] ?? e.data.reason})` : ''}`,
+  approval_ignored: (e) => `react() decided: keep ${fmt(BigInt(e.value ?? 0))}`,
+  revoked: (e) => `Guard revoked (was ${fmt(BigInt(e.value ?? 0))})`,
+}
+
+/** Past loops from every Guard, shown before a wallet is connected. Data is the backend index (or its snapshot), never typed in by hand. */
+function RecentActivity() {
+  const q = useQuery({ queryKey: ['recent'], queryFn: fetchRecent, staleTime: 60_000 })
+  // a zero-value approval_ignored is the reactive contract seeing its own revoke, not a policy decision
+  // the index orders by block number, which is not comparable across two chains, so order by block time here
+  const rows = (q.data?.events ?? []).filter((e) => RECENT[e.kind] && !(e.kind === 'approval_ignored' && e.value === '0'))
+    .sort((a, b) => (b.blockTime ?? '').localeCompare(a.blockTime ?? '')).slice(0, 14)
+  if (!rows.length) return null
+  return (
+    <Card title="Recent on-chain activity" right={<span className="text-xs text-slate-500">{q.data?.generatedAt ? `Indexed from both chains on ${new Date(q.data.generatedAt).toLocaleDateString()}` : 'Indexed from both chains'}</span>}>
+      <ul className="divide-y divide-slate-800 text-sm">
+        {rows.map((e) => {
+          const c = e.chainId === lasna.id ? 'lasna' : 'base'
+          return (
+            <li key={`${e.chainId}:${e.txHash}:${e.logIndex}`} className="flex flex-wrap items-center justify-between gap-2 py-2">
+              <span className="flex items-center gap-2"><Chain c={c} />{RECENT[e.kind](e)} {e.guard && <span className="font-mono text-slate-500">Guard {short(e.guard)}</span>}</span>
+              <span className="text-xs text-slate-400">{e.blockTime ? `${new Date(e.blockTime).toLocaleString()} · ` : ''}<Link href={(c === 'lasna' ? lasnaTx : baseTx)(e.txHash)}>{short(e.txHash)}</Link></span>
+            </li>
+          )
+        })}
+      </ul>
+    </Card>
+  )
+}
+
 export default function App() {
   const { address, isConnected, chainId } = useAccount()
   const { connect, connectors, isPending: connecting } = useConnect()
@@ -129,6 +163,7 @@ export default function App() {
           <div className="mt-8"><HowItWorks /></div>
         </section>
       )}
+      {!isConnected && configured && <RecentActivity />}
       {isConnected && !wrongNet && configured && <Dashboard owner={address!} />}
 
       <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 text-xs text-slate-500">

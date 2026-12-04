@@ -1,6 +1,6 @@
 import { cfg } from './config'
 
-export interface ApiEvent { chainId: number; txHash: string; logIndex: number; blockNumber: number; blockTime?: string | null; kind: string; guard?: string; spender?: string; value?: string }
+export interface ApiEvent { chainId: number; txHash: string; logIndex: number; blockNumber: number; blockTime?: string | null; kind: string; guard?: string; spender?: string; value?: string; data?: { reason?: string } }
 export interface ApiTx { chainId: number; txHash: string; label: string; status: 'pending' | 'confirmed' | 'failed' }
 
 /** The API is optional: every call degrades to null so the core UI never depends on it. */
@@ -18,3 +18,15 @@ export const fetchTxs = (guard: string) => call<{ transactions: ApiTx[] }>(`/api
 export const reportTx = (chainId: number, txHash: string, guard: string, label: string) =>
   call('/api/transactions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chainId, txHash, guard, label }) })
 export const triggerSync = () => call('/api/sync', { method: 'POST' })
+
+/** Recent indexed events across all Guards: live from the API when it is configured, otherwise the snapshot built by `npm run snapshot` in backend/. */
+export async function fetchRecent(): Promise<{ events: ApiEvent[]; generatedAt?: string } | null> {
+  const live = await call<{ events: ApiEvent[] }>('/api/events?limit=100')
+  if (live) return live
+  try {
+    const r = await fetch('/history.json')
+    return r.ok ? await r.json() : null
+  } catch {
+    return null
+  }
+}

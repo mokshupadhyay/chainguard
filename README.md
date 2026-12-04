@@ -13,13 +13,15 @@ A reactive on-chain watchdog for token approvals. Your **Guard** (a vault you ow
 | Backend API (10 tests) / Frontend build | ✅ passing locally |
 | Testnet deployment & live loop | ✅ deployed and run on 3 Dec 2026 (addresses and hashes below) |
 | Contract addresses / tx hashes | ✅ recorded below, all from the real deployment |
-| Public URL | _pending_ |
+| Public URL | ✅ https://chainguard-ivory.vercel.app (frontend on Vercel, deployed 4 Dec 2026) |
 
 ## Architecture
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Flow: factory `GuardCreated` registers the Guard on Lasna (runtime, Guard-scoped subscriptions) → `approve` → Reactive event detection → `react()` policy decision → callback via Base Sepolia proxy → `Guard.revoke` → `approve(spender, 0)`.
 
 ## Stack
-Solidity + Foundry · Vite/React/TS/Tailwind/wagmi/viem · Express/TS/Zod · Supabase Postgres · Cloudflare Pages + Render.
+Solidity + Foundry · Vite/React/TS/Tailwind/wagmi/viem · Express/TS/Zod · Postgres (optional) · Vercel.
+
+What is hosted today: the frontend only. It reads policy, allowances and loop events straight from the two chains, so the live loop works without the backend. The backend API and its Postgres index run locally and are not hosted; the "Recent on-chain activity" list on the landing page is a snapshot written by the same indexer (`cd backend && npm run snapshot`, output in `frontend/public/history.json`), and every row links to its transaction on the explorer.
 
 ## Local setup
 ```bash
@@ -30,6 +32,13 @@ cd ../backend && npm i && npm test && npm run dev     # in-memory store if DATAB
 cd ../frontend && cp .env.example .env && npm i && npm run dev   # http://localhost:5173
 ```
 Tests/checks: `forge test` (if `forge test` says "'test' is not a Forge command", another tool named `forge` — e.g. Atlassian Forge CLI — shadows Foundry; run `$(./scripts/find-forge.sh) test`); backend `npm run typecheck && npm run lint && npm test && npm run build`; frontend `npm run build && npm run lint`.
+
+## Try it live
+1. Open https://chainguard-ivory.vercel.app. Without a wallet you can already see past loops under "Recent on-chain activity", each linked to the explorer.
+2. To run a loop yourself: connect a wallet on Base Sepolia with a little test ETH for gas, click **Deploy Guard**, then **Mint 1,000 demo tokens**.
+3. Wait for **Policy active on Reactive Lasna**, then click **Approve UNLIMITED** and watch the loop: approval on Base Sepolia, `react()` on Lasna, revoke callback, allowance back to 0.
+
+Full walkthrough: [docs/DEMO.md](docs/DEMO.md).
 
 ## Deploy / demo
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) · [docs/DEMO.md](docs/DEMO.md)

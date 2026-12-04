@@ -1,0 +1,814 @@
+{
+ "generatedAt": "2026-12-04T08:03:58.140Z",
+ "events": [
+  {
+   "chainId": 84532,
+   "txHash": "0xdf68499a732a833366113525ea457d06cda09a6c5842f44dddc0df5271904d88",
+   "logIndex": 1,
+   "blockNumber": 66897744,
+   "blockTime": "2026-12-03T12:36:57.000Z",
+   "kind": "revoked",
+   "guard": "0x389be2f9ee829d261a2b316afe9170962afa4319",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xdf68499a732a833366113525ea457d06cda09a6c5842f44dddc0df5271904d88",
+   "logIndex": 0,
+   "blockNumber": 66897744,
+   "blockTime": "2026-12-03T12:36:57.000Z",
+   "kind": "approval_observed",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x266e464850dfdf2c3f059dcaa1ffa8a30a0b3fe5b886a2e6a7ad8fb0a8365480",
+   "logIndex": 6,
+   "blockNumber": 66897741,
+   "blockTime": "2026-12-03T12:36:57.000Z",
+   "kind": "approved",
+   "guard": "0x389be2f9ee829d261a2b316afe9170962afa4319",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x266e464850dfdf2c3f059dcaa1ffa8a30a0b3fe5b886a2e6a7ad8fb0a8365480",
+   "logIndex": 5,
+   "blockNumber": 66897741,
+   "blockTime": "2026-12-03T12:36:57.000Z",
+   "kind": "approval_observed",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x5e2286df1997eb8b156b871d817fa5d4e784903500c3c7d488a21d259a005e3c",
+   "logIndex": 1,
+   "blockNumber": 66897624,
+   "blockTime": "2026-12-03T12:36:33.000Z",
+   "kind": "approved",
+   "guard": "0x389be2f9ee829d261a2b316afe9170962afa4319",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x5e2286df1997eb8b156b871d817fa5d4e784903500c3c7d488a21d259a005e3c",
+   "logIndex": 0,
+   "blockNumber": 66897624,
+   "blockTime": "2026-12-03T12:36:33.000Z",
+   "kind": "approval_observed",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x137653ab7457f5b763e70580ba34553ec9ed5cea0e6740f5d1be24333cb9e45b",
+   "logIndex": 9,
+   "blockNumber": 66897489,
+   "blockTime": "2026-12-03T12:36:06.000Z",
+   "kind": "revoked",
+   "guard": "0x389be2f9ee829d261a2b316afe9170962afa4319",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x137653ab7457f5b763e70580ba34553ec9ed5cea0e6740f5d1be24333cb9e45b",
+   "logIndex": 8,
+   "blockNumber": 66897489,
+   "blockTime": "2026-12-03T12:36:06.000Z",
+   "kind": "approval_observed",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x87468366f0e5dba4c3118f9119c1832f23271eb823f81b1dab8da2f5f09d65dd",
+   "logIndex": 2,
+   "blockNumber": 66897482,
+   "blockTime": "2026-12-03T12:36:05.000Z",
+   "kind": "approved",
+   "guard": "0x389be2f9ee829d261a2b316afe9170962afa4319",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x87468366f0e5dba4c3118f9119c1832f23271eb823f81b1dab8da2f5f09d65dd",
+   "logIndex": 1,
+   "blockNumber": 66897482,
+   "blockTime": "2026-12-03T12:36:05.000Z",
+   "kind": "approval_observed",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xaaf6691603bdcb7d7c506ebcfcb5a9386a83b5efd1bb324466c463b7e8c186c6",
+   "logIndex": 17,
+   "blockNumber": 66897343,
+   "blockTime": "2026-12-03T12:35:37.000Z",
+   "kind": "guard_created",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "data": {
+    "owner": "0xA541e2bF7D6209Faccd4cF18b9353A4b9b96d15a",
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xaaf6691603bdcb7d7c506ebcfcb5a9386a83b5efd1bb324466c463b7e8c186c6",
+   "logIndex": 16,
+   "blockNumber": 66897343,
+   "blockTime": "2026-12-03T12:35:37.000Z",
+   "kind": "policy_set",
+   "guard": "0x389be2f9ee829d261a2b316afe9170962afa4319",
+   "data": {
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x41e7ff6a988b0776007017fa047dad8d3d1f3f3ad192879559eb620877351a97",
+   "logIndex": 36,
+   "blockNumber": 66777388,
+   "blockTime": "2026-12-03T05:55:46.000Z",
+   "kind": "revoked",
+   "guard": "0xe6447b152ec75064a04ceb0220810ba249f3925d",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x41e7ff6a988b0776007017fa047dad8d3d1f3f3ad192879559eb620877351a97",
+   "logIndex": 35,
+   "blockNumber": 66777388,
+   "blockTime": "2026-12-03T05:55:46.000Z",
+   "kind": "approval_observed",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xae07e071f69b43c121a979d60a4af8f0bffaa9a5c3214026f2758984462b4074",
+   "logIndex": 6,
+   "blockNumber": 66777383,
+   "blockTime": "2026-12-03T05:55:45.000Z",
+   "kind": "approved",
+   "guard": "0xe6447b152ec75064a04ceb0220810ba249f3925d",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xae07e071f69b43c121a979d60a4af8f0bffaa9a5c3214026f2758984462b4074",
+   "logIndex": 5,
+   "blockNumber": 66777383,
+   "blockTime": "2026-12-03T05:55:45.000Z",
+   "kind": "approval_observed",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x53af7bed110390e45aface3ad1b458752997a7d174c7818aa8eb30f31f93ca3b",
+   "logIndex": 5,
+   "blockNumber": 66777284,
+   "blockTime": "2026-12-03T05:55:25.000Z",
+   "kind": "approved",
+   "guard": "0xe6447b152ec75064a04ceb0220810ba249f3925d",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x53af7bed110390e45aface3ad1b458752997a7d174c7818aa8eb30f31f93ca3b",
+   "logIndex": 4,
+   "blockNumber": 66777284,
+   "blockTime": "2026-12-03T05:55:25.000Z",
+   "kind": "approval_observed",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x7bfb19830b2dbf67b5b5721371938044369068426dc67accd2cae58bb09ce002",
+   "logIndex": 1,
+   "blockNumber": 66777170,
+   "blockTime": "2026-12-03T05:55:02.000Z",
+   "kind": "revoked",
+   "guard": "0xe6447b152ec75064a04ceb0220810ba249f3925d",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x7bfb19830b2dbf67b5b5721371938044369068426dc67accd2cae58bb09ce002",
+   "logIndex": 0,
+   "blockNumber": 66777170,
+   "blockTime": "2026-12-03T05:55:02.000Z",
+   "kind": "approval_observed",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x501e3016214587d152f8a055ef809f77e74a680c4be16165b5958fc2f8268e9a",
+   "logIndex": 4,
+   "blockNumber": 66777165,
+   "blockTime": "2026-12-03T05:55:01.000Z",
+   "kind": "approved",
+   "guard": "0xe6447b152ec75064a04ceb0220810ba249f3925d",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x501e3016214587d152f8a055ef809f77e74a680c4be16165b5958fc2f8268e9a",
+   "logIndex": 3,
+   "blockNumber": 66777165,
+   "blockTime": "2026-12-03T05:55:01.000Z",
+   "kind": "approval_observed",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xaee4c54bd8146f19ffca07af59d8918ec1242f58f541486ac30532fb7078b487",
+   "logIndex": 32,
+   "blockNumber": 66777052,
+   "blockTime": "2026-12-03T05:54:39.000Z",
+   "kind": "guard_created",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "data": {
+    "owner": "0x46735099b0b4be5f6d0e38d18Bd0Bac7e20f03aa",
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xaee4c54bd8146f19ffca07af59d8918ec1242f58f541486ac30532fb7078b487",
+   "logIndex": 31,
+   "blockNumber": 66777052,
+   "blockTime": "2026-12-03T05:54:39.000Z",
+   "kind": "policy_set",
+   "guard": "0xe6447b152ec75064a04ceb0220810ba249f3925d",
+   "data": {
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xde601d3036b9f6695fedaa6d0297a29184422a829fa08054e5d84af870ec2c85",
+   "logIndex": 13,
+   "blockNumber": 66776740,
+   "blockTime": "2026-12-03T05:53:36.000Z",
+   "kind": "revoked",
+   "guard": "0x2344204fc1a98d860b7a4d0f8edf730d11a9e773",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xde601d3036b9f6695fedaa6d0297a29184422a829fa08054e5d84af870ec2c85",
+   "logIndex": 12,
+   "blockNumber": 66776740,
+   "blockTime": "2026-12-03T05:53:36.000Z",
+   "kind": "approval_observed",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xe84cb24b93bf5379300d610a407c92502a913e81ad2204ba08a3d201fb2863b1",
+   "logIndex": 6,
+   "blockNumber": 66776735,
+   "blockTime": "2026-12-03T05:53:35.000Z",
+   "kind": "approved",
+   "guard": "0x2344204fc1a98d860b7a4d0f8edf730d11a9e773",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xe84cb24b93bf5379300d610a407c92502a913e81ad2204ba08a3d201fb2863b1",
+   "logIndex": 5,
+   "blockNumber": 66776735,
+   "blockTime": "2026-12-03T05:53:35.000Z",
+   "kind": "approval_observed",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xa8c2c293cb5d5aae27f7c3079b991b4bac35711584807969f04fc17da4cb708d",
+   "logIndex": 2,
+   "blockNumber": 66776634,
+   "blockTime": "2026-12-03T05:53:15.000Z",
+   "kind": "approved",
+   "guard": "0x2344204fc1a98d860b7a4d0f8edf730d11a9e773",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xa8c2c293cb5d5aae27f7c3079b991b4bac35711584807969f04fc17da4cb708d",
+   "logIndex": 1,
+   "blockNumber": 66776634,
+   "blockTime": "2026-12-03T05:53:15.000Z",
+   "kind": "approval_observed",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x7791c58130a454b8aea0e99e02f3e1980c73c93bd6b13f30e24ee29fa8dda3cb",
+   "logIndex": 5,
+   "blockNumber": 66776527,
+   "blockTime": "2026-12-03T05:52:54.000Z",
+   "kind": "revoked",
+   "guard": "0x2344204fc1a98d860b7a4d0f8edf730d11a9e773",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x7791c58130a454b8aea0e99e02f3e1980c73c93bd6b13f30e24ee29fa8dda3cb",
+   "logIndex": 4,
+   "blockNumber": 66776527,
+   "blockTime": "2026-12-03T05:52:54.000Z",
+   "kind": "approval_observed",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x609de5ab225c24a2cb7bbd103251042c1f95a23106adac82c8bc149fc3ae6471",
+   "logIndex": 4,
+   "blockNumber": 66776522,
+   "blockTime": "2026-12-03T05:52:53.000Z",
+   "kind": "approved",
+   "guard": "0x2344204fc1a98d860b7a4d0f8edf730d11a9e773",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x609de5ab225c24a2cb7bbd103251042c1f95a23106adac82c8bc149fc3ae6471",
+   "logIndex": 3,
+   "blockNumber": 66776522,
+   "blockTime": "2026-12-03T05:52:53.000Z",
+   "kind": "approval_observed",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x41d5fa1966bd3521933fd01e9cbcc58ea73ebf0bdd387628247e1feeeadcf672",
+   "logIndex": 2,
+   "blockNumber": 66776408,
+   "blockTime": "2026-12-03T05:52:30.000Z",
+   "kind": "guard_created",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "data": {
+    "owner": "0xD8d17F682CD4F91C0DAd16877438cB0bC76a33A6",
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x41d5fa1966bd3521933fd01e9cbcc58ea73ebf0bdd387628247e1feeeadcf672",
+   "logIndex": 1,
+   "blockNumber": 66776408,
+   "blockTime": "2026-12-03T05:52:30.000Z",
+   "kind": "policy_set",
+   "guard": "0x2344204fc1a98d860b7a4d0f8edf730d11a9e773",
+   "data": {
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xf0fbcc110058c731d7fd0bd241fcc251b0363727835d116a5674d6c58c24f45f",
+   "logIndex": 32,
+   "blockNumber": 66761492,
+   "blockTime": "2026-12-03T05:02:47.000Z",
+   "kind": "revoked",
+   "guard": "0x0b3b4334bdaa822bdd7810b4fa09d884abe79b16",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xf0fbcc110058c731d7fd0bd241fcc251b0363727835d116a5674d6c58c24f45f",
+   "logIndex": 31,
+   "blockNumber": 66761492,
+   "blockTime": "2026-12-03T05:02:47.000Z",
+   "kind": "approval_observed",
+   "guard": "0x0B3b4334BDaa822bDD7810B4fa09D884ABe79b16",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xd01b2921caa9fb5fadbc99538080948e3e0228adf3f0226952fc2471fc1304fd",
+   "logIndex": 22,
+   "blockNumber": 66761488,
+   "blockTime": "2026-12-03T05:02:46.000Z",
+   "kind": "approved",
+   "guard": "0x0b3b4334bdaa822bdd7810b4fa09d884abe79b16",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0xd01b2921caa9fb5fadbc99538080948e3e0228adf3f0226952fc2471fc1304fd",
+   "logIndex": 21,
+   "blockNumber": 66761488,
+   "blockTime": "2026-12-03T05:02:46.000Z",
+   "kind": "approval_observed",
+   "guard": "0x0B3b4334BDaa822bDD7810B4fa09D884ABe79b16",
+   "token": "0x4afc2f4df017ce3e61692cd9c436aa05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x6318d3af51c05b9937b4604b7253c73267b3245e51eb697e331c8d2510c69ee5",
+   "logIndex": 8,
+   "blockNumber": 66760262,
+   "blockTime": "2026-12-03T04:58:41.000Z",
+   "kind": "guard_created",
+   "guard": "0x0B3b4334BDaa822bDD7810B4fa09D884ABe79b16",
+   "data": {
+    "owner": "0xECBb75e522C4E038378a850d37b108B3D9873a63",
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  },
+  {
+   "chainId": 84532,
+   "txHash": "0x6318d3af51c05b9937b4604b7253c73267b3245e51eb697e331c8d2510c69ee5",
+   "logIndex": 7,
+   "blockNumber": 66760262,
+   "blockTime": "2026-12-03T04:58:41.000Z",
+   "kind": "policy_set",
+   "guard": "0x0b3b4334bdaa822bdd7810b4fa09d884abe79b16",
+   "data": {
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x7fb016e72c937c89626d24419dc73ee2cfa1acd27df5af4b85f9afd4a3a77b65",
+   "logIndex": 1,
+   "blockNumber": 9854525,
+   "blockTime": "2026-12-03T12:36:56.000Z",
+   "kind": "approval_ignored",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x6ed7e2b2726eaae39d21e9d8b6295e733b956a00d2249d4f7e3a506686a46cbf",
+   "logIndex": 2,
+   "blockNumber": 9854524,
+   "blockTime": "2026-12-03T12:36:55.000Z",
+   "kind": "revoke_requested",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000",
+   "data": {
+    "reason": "spender-not-allowed"
+   }
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x6500e9d23a40c6326fdf39e17bdf9a114beeefcfbf7f1616afe1c7fbf8be3c76",
+   "logIndex": 1,
+   "blockNumber": 9854503,
+   "blockTime": "2026-12-03T12:36:33.000Z",
+   "kind": "approval_ignored",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x588e316ffa268890acb6e7bcd182c00534a990b4b2919fef074eaeb18be5e89b",
+   "logIndex": 1,
+   "blockNumber": 9854478,
+   "blockTime": "2026-12-03T12:36:05.000Z",
+   "kind": "approval_ignored",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x473174a7985505950e34e2681e7e34f47d2e424d32592ecb1aafbf429730607b",
+   "logIndex": 2,
+   "blockNumber": 9854477,
+   "blockTime": "2026-12-03T12:36:04.000Z",
+   "kind": "revoke_requested",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+   "data": {
+    "reason": "unlimited"
+   }
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x7079a28199913b9082172ff3ccd1e3f2062be0107c2126b9fb7acb5f707c43be",
+   "logIndex": 6,
+   "blockNumber": 9854451,
+   "blockTime": "2026-12-03T12:35:36.000Z",
+   "kind": "guard_registered",
+   "guard": "0x389be2f9eE829D261a2B316aFe9170962aFa4319",
+   "data": {
+    "owner": "0xA541e2bF7D6209Faccd4cF18b9353A4b9b96d15a",
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x00806a325a771f8b1857616ae32b121c631f5af52d21c5c85eb9f45a9e9541e9",
+   "logIndex": 1,
+   "blockNumber": 9832332,
+   "blockTime": "2026-12-03T05:55:45.000Z",
+   "kind": "approval_ignored",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0xd4fc60009cd0a9acb5d800fb7fa424a813d04c296cb1907f0947ee2b240fb9b3",
+   "logIndex": 2,
+   "blockNumber": 9832331,
+   "blockTime": "2026-12-03T05:55:44.000Z",
+   "kind": "revoke_requested",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000",
+   "data": {
+    "reason": "spender-not-allowed"
+   }
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x313f46175a9d265016be389e4cd2929b65955fc443be58a05ace20bb6277f7db",
+   "logIndex": 2,
+   "blockNumber": 9832312,
+   "blockTime": "2026-12-03T05:55:24.000Z",
+   "kind": "approval_ignored",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0xa8997e7d35fc97ccb4566081ed7166e10805b0919dc9ed23ce4cfe3bd0456903",
+   "logIndex": 1,
+   "blockNumber": 9832291,
+   "blockTime": "2026-12-03T05:55:02.000Z",
+   "kind": "approval_ignored",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x3adcfa95188558f1b851bbbdc925f8b85f0ad398a978b52f3091bbddb163dde4",
+   "logIndex": 3,
+   "blockNumber": 9832290,
+   "blockTime": "2026-12-03T05:55:01.000Z",
+   "kind": "revoke_requested",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+   "data": {
+    "reason": "unlimited"
+   }
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x7644b97f95809a3b153a19ee9215bb7375cb115616a94b854d2011416b41066d",
+   "logIndex": 6,
+   "blockNumber": 9832269,
+   "blockTime": "2026-12-03T05:54:38.000Z",
+   "kind": "guard_registered",
+   "guard": "0xe6447b152Ec75064a04CEb0220810BA249F3925D",
+   "data": {
+    "owner": "0x46735099b0b4be5f6d0e38d18Bd0Bac7e20f03aa",
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0xd14d219d8fcaf05b9b234109cff651f60491741cee654f879864a939c5f6da3b",
+   "logIndex": 3,
+   "blockNumber": 9832211,
+   "blockTime": "2026-12-03T05:53:36.000Z",
+   "kind": "approval_ignored",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x98f971753085cacda316900750f4737a8f464d52864abb852a9881d5241b6544",
+   "logIndex": 3,
+   "blockNumber": 9832210,
+   "blockTime": "2026-12-03T05:53:35.000Z",
+   "kind": "revoke_requested",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000",
+   "data": {
+    "reason": "spender-not-allowed"
+   }
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0xa1e33c4b29a472d13d553f2aa5a816627dfabc2fe08409a6db3980128a1691fe",
+   "logIndex": 1,
+   "blockNumber": 9832191,
+   "blockTime": "2026-12-03T05:53:14.000Z",
+   "kind": "approval_ignored",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "100000000000000000000"
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x6d04eb8e8f54813f7fc439d993d26640404cd07f13e866141cf1b21421eb31b1",
+   "logIndex": 1,
+   "blockNumber": 9832171,
+   "blockTime": "2026-12-03T05:52:53.000Z",
+   "kind": "approval_ignored",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x248becd53bfad3a63fddb503eeadc230f5f2b30661f90f17ba013ed172da52c6",
+   "logIndex": 3,
+   "blockNumber": 9832170,
+   "blockTime": "2026-12-03T05:52:52.000Z",
+   "kind": "revoke_requested",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+   "data": {
+    "reason": "unlimited"
+   }
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x8b75ff12bcadea6ed71c2ea421fef9709a6ffa5a37c6ef8059f76b82112a270d",
+   "logIndex": 6,
+   "blockNumber": 9832149,
+   "blockTime": "2026-12-03T05:52:30.000Z",
+   "kind": "guard_registered",
+   "guard": "0x2344204Fc1A98D860B7A4D0F8EDf730d11A9e773",
+   "data": {
+    "owner": "0xD8d17F682CD4F91C0DAd16877438cB0bC76a33A6",
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x0f079d49e5682657b57fefac0b3ea3a8330f1298d31c29b4180e23a7a04326f2",
+   "logIndex": 1,
+   "blockNumber": 9829413,
+   "blockTime": "2026-12-03T05:02:46.000Z",
+   "kind": "approval_ignored",
+   "guard": "0x0B3b4334BDaa822bDD7810B4fa09D884ABe79b16",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "0"
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x74ce07cb27efc19671a92e2fc60f98b95ba9668cbbac997c5a0022629e589666",
+   "logIndex": 3,
+   "blockNumber": 9829412,
+   "blockTime": "2026-12-03T05:02:45.000Z",
+   "kind": "revoke_requested",
+   "guard": "0x0B3b4334BDaa822bDD7810B4fa09D884ABe79b16",
+   "token": "0x4afc2f4df017cE3E61692cd9c436AA05808b3782",
+   "spender": "0x000000000000000000000000000000000000dEaD",
+   "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+   "data": {
+    "reason": "unlimited"
+   }
+  },
+  {
+   "chainId": 5318007,
+   "txHash": "0x7b87b0a4efc8e4a2ed02fb71552b29e318de2789391b0f0cb76886686edee8b2",
+   "logIndex": 6,
+   "blockNumber": 9829186,
+   "blockTime": "2026-12-03T04:58:41.000Z",
+   "kind": "guard_registered",
+   "guard": "0x0B3b4334BDaa822bDD7810B4fa09D884ABe79b16",
+   "data": {
+    "owner": "0xECBb75e522C4E038378a850d37b108B3D9873a63",
+    "enabled": true,
+    "revokeUnlimited": true,
+    "maxAllowance": "0"
+   }
+  }
+ ]
+}
