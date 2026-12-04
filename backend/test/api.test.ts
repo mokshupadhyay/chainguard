@@ -2,7 +2,7 @@ import { encodeAbiParameters, encodeEventTopics } from "viem";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { factoryAbi, guardAbi, reactiveAbi } from "../src/abi.js";
-import { createApp } from "../src/app.js";
+import { createApp } from "../src/http.js";
 import { decodeLog } from "../src/decode.js";
 import { MemoryStore } from "../src/store.js";
 

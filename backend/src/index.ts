@@ -1,6 +1,7 @@
+import type { Express } from "express";
 import { createPublicClient, defineChain, http } from "viem";
 import { baseSepolia } from "viem/chains";
-import { createApp } from "./app.js";
+import { createApp } from "./http.js";
 import { loadConfig, LASNA } from "./config.js";
 import { syncAll } from "./indexer.js";
 import { MemoryStore, PgStore } from "./store.js";
@@ -21,7 +22,13 @@ const clients = {
 let running: Promise<{ inserted: number }> | null = null;
 const sync = () => (running ??= syncAll(store, cfg, clients).finally(() => { running = null; }));
 
-createApp({ store, corsOrigins: cfg.CORS_ORIGIN.split(","), sync }).listen(cfg.PORT, () => console.log(`api on :${cfg.PORT}`));
+const app: Express = createApp({ store, corsOrigins: cfg.CORS_ORIGIN.split(","), sync });
 
-// Background indexing. If this fails or the DB is down, on-chain protection is unaffected.
-setInterval(() => sync().catch((e) => console.error("sync failed:", e.message)), cfg.INDEXER_INTERVAL_MS);
+// On Vercel the exported app runs as a function with no long-lived process, so there is nothing to
+// listen on and no timer to rely on: indexing there is driven by POST /api/sync (the frontend calls it).
+if (!process.env.VERCEL) {
+  app.listen(cfg.PORT, () => console.log(`api on :${cfg.PORT}`));
+  // Background indexing. If this fails or the DB is down, on-chain protection is unaffected.
+  setInterval(() => sync().catch((e) => console.error("sync failed:", e.message)), cfg.INDEXER_INTERVAL_MS);
+}
+export default app;

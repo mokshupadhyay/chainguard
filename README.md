@@ -13,15 +13,15 @@ A reactive on-chain watchdog for token approvals. Your **Guard** (a vault you ow
 | Backend API (10 tests) / Frontend build | ✅ passing locally |
 | Testnet deployment & live loop | ✅ deployed and run on 3 Dec 2026 (addresses and hashes below) |
 | Contract addresses / tx hashes | ✅ recorded below, all from the real deployment |
-| Public URL | ✅ https://chainguard-ivory.vercel.app (frontend on Vercel, deployed 4 Dec 2026) |
+| Public URL | ✅ https://chainguard-ivory.vercel.app (frontend and API on Vercel, deployed 4 Dec 2026) |
 
 ## Architecture
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Flow: factory `GuardCreated` registers the Guard on Lasna (runtime, Guard-scoped subscriptions) → `approve` → Reactive event detection → `react()` policy decision → callback via Base Sepolia proxy → `Guard.revoke` → `approve(spender, 0)`.
 
 ## Stack
-Solidity + Foundry · Vite/React/TS/Tailwind/wagmi/viem · Express/TS/Zod · Postgres (optional) · Vercel.
+Solidity + Foundry · Vite/React/TS/Tailwind/wagmi/viem · Express/TS/Zod · Postgres (Neon) · Vercel.
 
-What is hosted today: the frontend only. It reads policy, allowances and loop events straight from the two chains, so the live loop works without the backend. The backend API and its Postgres index run locally and are not hosted; the "Recent on-chain activity" list on the landing page is a snapshot written by the same indexer (`cd backend && npm run snapshot`, output in `frontend/public/history.json`), and every row links to its transaction on the explorer.
+What is hosted today (4 Dec 2026): the frontend at https://chainguard-ivory.vercel.app and the API at https://chainguard-api.vercel.app, both on Vercel, with a Neon Postgres index. The dashboard reads policy, allowances and loop events straight from the two chains, so the live loop works with the API down. The API only indexes logs: it feeds the "Recent on-chain activity" list on the landing page, where every row links to its transaction on the explorer. The hosted API has no background timer, so a page visit asks it to index new blocks (`POST /api/sync`). If the API is unreachable the list falls back to `frontend/public/history.json`, a snapshot written by the same indexer (`cd backend && npm run snapshot`).
 
 ## Local setup
 ```bash

@@ -21,7 +21,8 @@ export const triggerSync = () => call('/api/sync', { method: 'POST' })
 
 /** Recent indexed events across all Guards: live from the API when it is configured, otherwise the snapshot built by `npm run snapshot` in backend/. */
 export async function fetchRecent(): Promise<{ events: ApiEvent[]; generatedAt?: string } | null> {
-  const live = await call<{ events: ApiEvent[] }>('/api/events?limit=100')
+  void triggerSync() // the hosted API has no background timer; a visit asks it to index new blocks (fire and forget)
+  const live = await call<{ events: ApiEvent[] }>('/api/events?limit=200')
   if (live) return live
   try {
     const r = await fetch('/history.json')
